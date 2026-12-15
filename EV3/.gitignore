@@ -1,0 +1,27 @@
+# Archivos de estado local y respaldos de estado (contienen datos sensibles)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Archivos de bloqueo de ejecución
+.terraform.tfstate.lock.info
+
+# Directorio de trabajo y plugins descargados por terraform init
+.terraform/
+
+# Archivos de plan binarios compilados
+*.tfplan
+*.plan
+
+# Archivos de variables con credenciales secretas
+*.secret.tfvars
+terraform.tfvars
+
+# Logs de depuración
+*.log
+crash.log
+debug.log
+
+# Archivos comprimidos de entrega local
+*.zip
+*.tar.gz

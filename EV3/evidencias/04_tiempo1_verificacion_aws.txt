@@ -1,0 +1,34 @@
+﻿=== VERIFICACION TIEMPO 1 EN AWS (2026-12-14 23:40:05) ===
+VPC ID: vpc-02714dc90b4a64995
+ALB Web: http://duoc-eval3-dev-alb-web-134796218.us-east-1.elb.amazonaws.com
+ALB API: http://duoc-eval3-dev-alb-api-908606322.us-east-1.elb.amazonaws.com
+
+--- 1. Sitio Web Estatico (HTTP) ---
+Status: 200
+Title: Sitio Web EstÃ¡tico - DEV
+
+--- 2. ALB Backends Docker (Round-Robin) ---
+Peticion #1 -> HTTP 200 | Backend Docker #2 - DEV | Host: 4d8c412f5556
+Peticion #2 -> HTTP 200 | Backend Docker #1 - DEV | Host: bc8d9afae5b6
+Peticion #3 -> HTTP 200 | Backend Docker #2 - DEV | Host: 4d8c412f5556
+Peticion #4 -> HTTP 200 | Backend Docker #1 - DEV | Host: bc8d9afae5b6
+Peticion #5 -> HTTP 200 | Backend Docker #2 - DEV | Host: 4d8c412f5556
+Peticion #6 -> HTTP 200 | Backend Docker #1 - DEV | Host: bc8d9afae5b6
+Peticion #7 -> HTTP 200 | Backend Docker #2 - DEV | Host: 4d8c412f5556
+Peticion #8 -> HTTP 200 | Backend Docker #1 - DEV | Host: bc8d9afae5b6
+
+--- 3. AWS CLI describe-instances ---
+------------------------------------------------------------------------------------------------------------
+|                                             DescribeInstances                                            |
++---------------------+----------------------------+-----------+----------+----------------+---------------+
+|  i-0f858a49190922e27|  duoc-eval3-dev-backend-1  |  t3.micro |  running |  3.91.73.202   |  10.10.0.224  |
+|  i-085bcbfd43a09a312|  duoc-eval3-dev-estatico   |  t3.micro |  running |  3.81.157.233  |  10.10.0.153  |
+|  i-095bfebbf88dc4612|  duoc-eval3-dev-backend-2  |  t3.micro |  running |  44.204.206.10 |  10.10.1.79   |
++---------------------+----------------------------+-----------+----------+----------------+---------------+
+
+--- 4. AWS CLI describe-db-instances ---
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                     DescribeDBInstances                                                                     |
++----------------------+--------+----------------------+--------------+------------+-----------------------------------------------------------------+--------+
+|  duoc-eval3-dev-mysql|  mysql |  8.0.46-rds.20260908 |  db.t3.micro |  available |  duoc-eval3-dev-mysql.cwqw9stvsec3.us-east-1.rds.amazonaws.com  |  3306  |
++----------------------+--------+----------------------+--------------+------------+-----------------------------------------------------------------+--------+

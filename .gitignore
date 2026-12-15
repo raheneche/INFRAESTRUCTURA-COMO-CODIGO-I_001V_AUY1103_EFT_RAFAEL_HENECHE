@@ -1,0 +1,30 @@
+# Archivos de estado local y respaldos de estado (contienen secretos como db_password)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Archivos de bloqueo local
+.terraform.tfstate.lock.info
+
+# Cache local de proveedores y modulos descargados por terraform init
+.terraform/
+
+# Planes binarios compilados
+tfplan*
+*.tfplan
+*.plan
+
+# Credenciales y variables sensibles
+*.secret.tfvars
+terraform.tfvars
+aws_creds
+aws_config
+
+# Logs masivos de depuracion cruda
+tf_debug_trace.log
+*.log
+
+# Archivos temporales de sistema / Office
+~$*
+.DS_Store
+Thumbs.db

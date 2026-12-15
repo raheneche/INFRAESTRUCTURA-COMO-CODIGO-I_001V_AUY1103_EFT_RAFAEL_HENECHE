@@ -1,0 +1,303 @@
+﻿=== DEBUGGING Y VALIDACIONES (IL3.3.1 / IL3.3.2) ===
+
+1. Prueba de validacion temprana con CIDR invalido en ssh_cidr_override:
+random_id.snapshot_suffix: Refreshing state... [id=4K-utg]
+random_password.db_password: Refreshing state... [id=none]
+data.http.my_ip: Reading...
+data.http.my_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-02714dc90b4a64995]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0becd62891f642c0e]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0823a034b8bc61287]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09f017c42eab140d7]
+module.alb_sg.aws_security_group.this: Refreshing state... [id=sg-0e94a6bd0d5296fcb]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0efc646d137d4c65e]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0c5fff904cea7c316]
+aws_lb_target_group.tg["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-035be46befa29375a]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-043e4fe08cbdea28e]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0dc0a40310c98a3b0]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-073e5d96311e3c9d2]
+aws_lb_target_group.tg["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-0f0bf10e977c90ea6]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0b08ff8e6311dc975]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-024ae3b33ce5bbba5]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-03e047470fe6672a2]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-061c4d44e22c8d015]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09f017c42eab140d71080289494]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-0f0bf10e977c90ea61080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0fa1a139e2572b509]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fa07315bf114ffe8]
+aws_lb.alb["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3]
+aws_lb.alb["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82]
+aws_db_subnet_group.mysql: Refreshing state... [id=duoc-eval3-dev-rds-subnets]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-099a8a616a71d63a2]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-083d566fc192e2541]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-06010365796bf3683]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-00afed62ab3545b89]
+aws_lb_listener.listener_http["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0]
+aws_lb_listener.listener_http["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+System.Management.Automation.RemoteException
+Error: Invalid value for variable
+System.Management.Automation.RemoteException
+  on variables.tf line 140:
+ 140: variable "ssh_cidr_override" {
+    ├────────────────
+    │ var.ssh_cidr_override is "999.999.1.1/32"
+System.Management.Automation.RemoteException
+ssh_cidr_override debe ser null o un bloque CIDR IPv4 válido (ej.
+186.10.20.30/32).
+System.Management.Automation.RemoteException
+This was checked by the validation rule at variables.tf:146,3-13.
+Releasing state lock. This may take a few moments...
+
+2. Prueba de validacion temprana con instance_type_override no permitido:
+data.http.my_ip: Reading...
+random_id.snapshot_suffix: Refreshing state... [id=4K-utg]
+random_password.db_password: Refreshing state... [id=none]
+data.http.my_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-02714dc90b4a64995]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0823a034b8bc61287]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-024ae3b33ce5bbba5]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-035be46befa29375a]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-061c4d44e22c8d015]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0c5fff904cea7c316]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0becd62891f642c0e]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09f017c42eab140d7]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-043e4fe08cbdea28e]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-073e5d96311e3c9d2]
+module.alb_sg.aws_security_group.this: Refreshing state... [id=sg-0e94a6bd0d5296fcb]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0efc646d137d4c65e]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0dc0a40310c98a3b0]
+aws_lb_target_group.tg["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5]
+aws_lb_target_group.tg["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-0f0bf10e977c90ea6]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0b08ff8e6311dc975]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-03e047470fe6672a2]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09f017c42eab140d71080289494]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-088aca90ebfa2b893]
+module.estatico_sg.aws_security_group.this: Refreshing state... [id=sg-0a899d25d0e5fb629]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-00afed62ab3545b89]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-06010365796bf3683]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-0f0bf10e977c90ea61080289494]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-099a8a616a71d63a2]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-083d566fc192e2541]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fa07315bf114ffe8]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0fa1a139e2572b509]
+aws_db_subnet_group.mysql: Refreshing state... [id=duoc-eval3-dev-rds-subnets]
+aws_lb.alb["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82]
+aws_lb.alb["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-09836e5928c2cb715]
+aws_lb_listener.listener_http["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a]
+aws_lb_listener.listener_http["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform planned the following actions, but then encountered a problem:
+
+  # module.backend_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-088aca90ebfa2b893"
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "179.49.210.106/32",
+                ]
+              - description      = "Regla de administracion SSH:22 desde la IP del estudiante (solo dev)"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          + {
+              + cidr_blocks      = [
+                  + "179.49.210.109/32",
+                ]
+              + description      = "Regla de administracion SSH:22 desde la IP del estudiante (solo dev)"
+              + from_port        = 22
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 22
+            },
+            # (1 unchanged element hidden)
+        ]
+        name                   = "duoc-eval3-dev-backend-sg"
+        tags                   = {
+            "Asignatura"  = "AUY1103"
+            "Environment" = "DEV"
+            "Evaluacion"  = "EFT"
+            "ManagedBy"   = "Terraform"
+            "Modalidad"   = "Individual"
+            "Name"        = "duoc-eval3-dev-backend-sg"
+            "Owner"       = "Rafael Heneche"
+            "Prefijo"     = "duoc-eval3-dev"
+            "Project"     = "Eval3"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.estatico_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-0a899d25d0e5fb629"
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "179.49.210.106/32",
+                ]
+              - description      = "Regla de administracion SSH:22 desde la IP del estudiante (solo dev)"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          + {
+              + cidr_blocks      = [
+                  + "179.49.210.109/32",
+                ]
+              + description      = "Regla de administracion SSH:22 desde la IP del estudiante (solo dev)"
+              + from_port        = 22
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 22
+            },
+            # (1 unchanged element hidden)
+        ]
+        name                   = "duoc-eval3-dev-web-sg"
+        tags                   = {
+            "Asignatura"  = "AUY1103"
+            "Environment" = "DEV"
+            "Evaluacion"  = "EFT"
+            "ManagedBy"   = "Terraform"
+            "Modalidad"   = "Individual"
+            "Name"        = "duoc-eval3-dev-web-sg"
+            "Owner"       = "Rafael Heneche"
+            "Prefijo"     = "duoc-eval3-dev"
+            "Project"     = "Eval3"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.rds_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-09836e5928c2cb715"
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "179.49.210.106/32",
+                ]
+              - description      = "Acceso MySQL:3306 desde la IP publica del estudiante (deshabilitado en prod)"
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 3306
+            },
+          + {
+              + cidr_blocks      = [
+                  + "179.49.210.109/32",
+                ]
+              + description      = "Acceso MySQL:3306 desde la IP publica del estudiante (deshabilitado en prod)"
+              + from_port        = 3306
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 3306
+            },
+            # (1 unchanged element hidden)
+        ]
+        name                   = "duoc-eval3-dev-rds-sg"
+        tags                   = {
+            "Asignatura"  = "AUY1103"
+            "Environment" = "DEV"
+            "Evaluacion"  = "EFT"
+            "ManagedBy"   = "Terraform"
+            "Modalidad"   = "Individual"
+            "Name"        = "duoc-eval3-dev-rds-sg"
+            "Owner"       = "Rafael Heneche"
+            "Prefijo"     = "duoc-eval3-dev"
+            "Project"     = "Eval3"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 3 to change, 0 to destroy.
+System.Management.Automation.RemoteException
+Error: Invalid value for variable
+System.Management.Automation.RemoteException
+  on variables.tf line 116:
+ 116: variable "instance_type_override" {
+    ├────────────────
+    │ var.instance_type_override is "t2.nano"
+System.Management.Automation.RemoteException
+instance_type_override debe ser null, 't3.micro', 't3.small' o 't3.medium'.
+System.Management.Automation.RemoteException
+This was checked by the validation rule at variables.tf:122,3-13.
+Releasing state lock. This may take a few moments...
+
+3. Captura de trazas con TF_LOG=DEBUG y TF_LOG_PATH durante terraform validate:
+Success! The configuration is valid.
+
+
+--- Extracto relevante de tf_debug_trace.log ---
+2026-12-15T00:13:56.445-0300 [INFO]  Terraform version: 1.17.3
+2026-12-15T00:13:56.513-0300 [INFO]  CLI args: []string{"C:\\Users\\Katty\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe\\terraform.exe", "-chdir=C:\\Users\\Katty\\.gemini\\antigravity\\scratch\\AUY1103-EFT\\EFT", "validate", "-no-color"}
+2026-12-15T00:13:56.540-0300 [DEBUG] Using GOMAXPROCS=8 for policy evaluation parallelism
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.integrantes_str (expand)" references: [local.integrantes_titulados (expand)]
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.integrantes_str (expand)" references: local.integrantes_titulados (expand)
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.backup_retention_period (expand)" references: [local.env_config (expand)]
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.backup_retention_period (expand)" references: local.env_config (expand)
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "var.snapshot_restauracion" references: []
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.rds_instance_class (expand)" references: [var.rds_instance_class_override local.env_config (expand)]
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.rds_instance_class (expand)" references: var.rds_instance_class_override
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.rds_instance_class (expand)" references: local.env_config (expand)
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.skip_final_snapshot (expand)" references: [local.es_prod (expand) var.environment var.conservar_datos]
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.skip_final_snapshot (expand)" references: local.es_prod (expand)
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.skip_final_snapshot (expand)" references: var.environment
+2026-12-15T00:13:56.540-0300 [DEBUG] ReferenceTransformer: "local.skip_final_snapshot (expand)" references: var.conservar_datos
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "var.ssh_cidr_override" references: []
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "var.aws_region" references: []
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "var.db_username" references: []
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "var.environment" references: []
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: [var.environment local.integrantes_str (expand) var.empresa var.proyecto local.prefijo (expand) var.vpc_cidr local.albs (expand) local.prefijo (expand) local.instance_type (expand) local.tags_comunes (expand)]
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: var.environment
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: local.integrantes_str (expand)
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: var.empresa
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: var.proyecto
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: local.prefijo (expand)
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: var.vpc_cidr
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: local.albs (expand)
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: local.prefijo (expand)
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: local.instance_type (expand)
+2026-12-15T00:13:56.541-0300 [DEBUG] ReferenceTransformer: "module.servidor_estatico" references: local.tags_comunes (expand)

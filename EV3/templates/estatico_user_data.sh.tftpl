@@ -1,0 +1,40 @@
+#!/bin/bash
+set -e
+apt-get update -y
+apt-get install -y nginx
+systemctl enable --now nginx
+
+cat << 'HTML' > /var/www/html/index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sitio Web Estático - ${ambiente_upper}</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f4f8; margin: 0; padding: 40px; display: flex; justify-content: center; }
+    .card { background: white; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); padding: 32px; max-width: 650px; width: 100%; text-align: center; border-top: 6px solid #003366; }
+    h1 { color: #003366; margin-bottom: 8px; }
+    h2 { color: #d97706; margin-top: 0; font-size: 1.15rem; }
+    .env-banner { display: inline-block; background: #0f766e; color: #ffffff; font-weight: 800; font-size: 1.1rem; padding: 8px 18px; border-radius: 8px; margin: 12px 0; letter-spacing: 1px; }
+    .info { text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; padding: 18px; border-radius: 8px; margin-top: 16px; line-height: 1.6; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 0.85rem; font-weight: bold; background: #e0f2fe; color: #0369a1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">AUY1103 - Infraestructura como Código I</span>
+    <h1>Evaluación Parcial N° 3</h1>
+    <h2>Servidor Web Estático (Nginx)</h2>
+    <div class="env-banner">AMBIENTE: ${ambiente_upper}</div>
+    <div class="info">
+      <p><strong>Integrantes:</strong> ${integrantes_str}</p>
+      <p><strong>Empresa / Proyecto:</strong> ${empresa_titulo} / ${proyecto_titulo}</p>
+      <p><strong>Prefijo Estandarizado:</strong> <code>${prefijo}</code></p>
+      <p><strong>Red VPC CIDR:</strong> <code>${vpc_cidr}</code></p>
+      <p><strong>Arquitectura:</strong> ALB (${alb_nombre}) &rarr; Target Group &rarr; EC2 Nginx</p>
+      <p><strong>Institución:</strong> Duoc UC</p>
+    </div>
+  </div>
+</body>
+</html>
+HTML

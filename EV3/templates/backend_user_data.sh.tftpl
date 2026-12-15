@@ -1,0 +1,63 @@
+#!/bin/bash
+set -e
+apt-get update -y
+apt-get install -y docker.io
+systemctl enable --now docker
+
+mkdir -p /app
+
+cat << 'DOCKERFILE' > /app/Dockerfile
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y python3
+WORKDIR /app
+COPY app.py /app/app.py
+EXPOSE 80
+CMD ["python3", "/app/app.py"]
+DOCKERFILE
+
+cat << 'PYAPP' > /app/app.py
+import http.server
+import socket
+
+class AppHandler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/html; charset=utf-8")
+        self.end_headers()
+        node_name = socket.gethostname()
+        html = f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Backend Docker #${backend_index} - ${ambiente_upper}</title>
+  <style>
+    body {{ font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding: 40px; display: flex; justify-content: center; }}
+    .card {{ background: #1e293b; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); padding: 32px; max-width: 650px; width: 100%; text-align: center; border-top: 6px solid #38bdf8; }}
+    h1 {{ color: #38bdf8; margin-bottom: 6px; }}
+    .env-tag {{ display: inline-block; background: #059669; color: white; padding: 6px 14px; border-radius: 6px; font-weight: bold; margin-bottom: 14px; }}
+    .hostname-box {{ background: #0284c7; color: white; padding: 12px; border-radius: 8px; font-size: 1.15rem; font-weight: bold; margin: 16px 0; letter-spacing: 1px; }}
+    .info {{ text-align: left; background: #334155; padding: 16px; border-radius: 8px; font-size: 0.95rem; line-height: 1.6; }}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>WebServer BackEnd Docker #${backend_index}</h1>
+    <div class="env-tag">AMBIENTE: ${ambiente_upper}</div>
+    <p>Respuesta procesada desde contenedor Docker en tiempo real:</p>
+    <div class="hostname-box">Contenedor / Hostname: {node_name}</div>
+    <div class="info">
+      <p><strong>Integrantes:</strong> ${integrantes_str}</p>
+      <p><strong>Prefijo de Recurso:</strong> <code>${prefijo}-backend-${backend_index}</code></p>
+      <p><strong>Asignatura:</strong> AUY1103 - Infraestructura como Código I</p>
+      <p><strong>Estado:</strong> Healthy &amp; Balanceado en Target Group</p>
+    </div>
+  </div>
+</body>
+</html>"""
+        self.wfile.write(html.encode("utf-8"))
+
+http.server.HTTPServer(("", 80), AppHandler).serve_forever()
+PYAPP
+
+docker build -t app-backend:latest /app
+docker run -d --name container-web --restart=always -p 80:80 app-backend:latest

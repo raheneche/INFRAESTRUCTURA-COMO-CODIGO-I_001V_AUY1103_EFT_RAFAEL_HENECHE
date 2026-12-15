@@ -1,0 +1,45 @@
+﻿=== CREACION BUCKET S3 Y MIGRACION DE ESTADO ===
+make_bucket: auy1103-eft-tfstate-820630621060
+{
+    "Status": "Enabled"
+}
+
+--- terraform init -backend-config=backend.hcl -migrate-state ---
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+- alb_sg in modules\security
+- servidor_backend in modules\servidor
+- estatico_sg in modules\security
+- backend_sg in modules\security
+- servidor_estatico in modules\servidor
+- rds_sg in modules\security
+Downloading registry.terraform.io/terraform-aws-modules/vpc/aws 5.21.0 for vpc...
+- vpc in .terraform\modules\vpc
+
+Initializing provider plugins...
+- Reusing version 3.9.1 of hashicorp/random from the dependency lock file
+- Reusing version 3.6.2 of hashicorp/http from the dependency lock file
+- Reusing version 6.69.1 of hashicorp/aws from the dependency lock file
+- Installing hashicorp/http v3.6.2...
+- Installed hashicorp/http v3.6.2 (signed by HashiCorp)
+- Installing hashicorp/aws v6.69.1...
+- Installed hashicorp/aws v6.69.1 (signed by HashiCorp)
+- Installing hashicorp/random v3.9.1...
+- Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+--- Verificacion objeto terraform.tfstate en S3 ---
+2026-12-14 23:56:18     139927 terraform.tfstate

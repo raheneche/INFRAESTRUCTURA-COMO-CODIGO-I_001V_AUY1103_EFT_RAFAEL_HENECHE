@@ -1,0 +1,313 @@
+﻿=== DETECCION Y CORRECCION DE DRIFT (IE2.3.2) ===
+Security Group ALB objetivo: sg-0e94a6bd0d5296fcb
+
+1. Simulacion de cambio manual en AWS (Evaluacion = MANUAL-DRIFT):
+----------------------------------------------------------------------------
+|                               DescribeTags                               |
++--------------------------------------------------------------------------+
+||                                  Tags                                  ||
+|+------------+------------------------+-----------------+----------------+|
+||     Key    |      ResourceId        |  ResourceType   |     Value      ||
+|+------------+------------------------+-----------------+----------------+|
+||  Evaluacion|  sg-0e94a6bd0d5296fcb  |  security-group |  MANUAL-DRIFT  ||
+|+------------+------------------------+-----------------+----------------+|
+
+2. Deteccion de discrepancia con terraform plan -refresh-only:
+data.http.my_ip: Reading...
+random_id.snapshot_suffix: Refreshing state... [id=4K-utg]
+random_password.db_password: Refreshing state... [id=none]
+data.http.my_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-02714dc90b4a64995]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0823a034b8bc61287]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0becd62891f642c0e]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0c5fff904cea7c316]
+aws_lb_target_group.tg["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-061c4d44e22c8d015]
+aws_lb_target_group.tg["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-024ae3b33ce5bbba5]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-043e4fe08cbdea28e]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09f017c42eab140d7]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0efc646d137d4c65e]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-0f0bf10e977c90ea6]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0dc0a40310c98a3b0]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0b08ff8e6311dc975]
+module.alb_sg.aws_security_group.this: Refreshing state... [id=sg-0e94a6bd0d5296fcb]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-03e047470fe6672a2]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-035be46befa29375a]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-073e5d96311e3c9d2]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09f017c42eab140d71080289494]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-0f0bf10e977c90ea61080289494]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-088aca90ebfa2b893]
+module.estatico_sg.aws_security_group.this: Refreshing state... [id=sg-0a899d25d0e5fb629]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-083d566fc192e2541]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-099a8a616a71d63a2]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fa07315bf114ffe8]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0fa1a139e2572b509]
+aws_lb.alb["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82]
+aws_lb.alb["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-09836e5928c2cb715]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-095bfebbf88dc4612]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0f858a49190922e27]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-085bcbfd43a09a312]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-06010365796bf3683]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-00afed62ab3545b89]
+aws_db_subnet_group.mysql: Refreshing state... [id=duoc-eval3-dev-rds-subnets]
+aws_lb_listener.listener_http["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0]
+aws_lb_listener.listener_http["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a]
+aws_db_instance.mysql: Refreshing state... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU]
+aws_lb_target_group_attachment.attachment_estatico: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5,i-085bcbfd43a09a312,80]
+aws_lb_target_group_attachment.attachment_backend[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-095bfebbf88dc4612,80]
+aws_lb_target_group_attachment.attachment_backend[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-0f858a49190922e27,80]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # aws_db_instance.mysql has changed
+  ~ resource "aws_db_instance" "mysql" {
+        id                                    = "db-ELGRSZM5XR6VHWEJAW342LKVPU"
+      ~ latest_restorable_time                = "2026-12-15T02:57:45Z" -> "2026-12-15T03:07:45Z"
+        tags                                  = {
+            "Asignatura"  = "AUY1103"
+            "Environment" = "DEV"
+            "Evaluacion"  = "EFT"
+            "ManagedBy"   = "Terraform"
+            "Modalidad"   = "Individual"
+            "Name"        = "duoc-eval3-dev-mysql"
+            "Owner"       = "Rafael Heneche"
+            "Prefijo"     = "duoc-eval3-dev"
+            "Project"     = "Eval3"
+        }
+        # (73 unchanged attributes hidden)
+    }
+
+  # module.alb_sg.aws_security_group.this has changed
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-0e94a6bd0d5296fcb"
+        name                   = "duoc-eval3-dev-alb-sg"
+      ~ tags                   = {
+            "Asignatura"  = "AUY1103"
+            "Environment" = "DEV"
+          ~ "Evaluacion"  = "EFT" -> "MANUAL-DRIFT"
+            "ManagedBy"   = "Terraform"
+            "Modalidad"   = "Individual"
+            "Name"        = "duoc-eval3-dev-alb-sg"
+            "Owner"       = "Rafael Heneche"
+            "Prefijo"     = "duoc-eval3-dev"
+            "Project"     = "Eval3"
+        }
+      ~ tags_all               = {
+          ~ "Evaluacion"  = "EFT" -> "MANUAL-DRIFT"
+            # (8 unchanged elements hidden)
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+
+This is a refresh-only plan, so Terraform will not take any actions to undo
+these. If you were expecting these changes then you can apply this plan to
+record the updated values in the Terraform state without changing any remote
+objects.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...
+
+3. Reconciliacion hacia estado deseado con terraform apply:
+data.http.my_ip: Reading...
+random_id.snapshot_suffix: Refreshing state... [id=4K-utg]
+random_password.db_password: Refreshing state... [id=none]
+data.http.my_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_region.current: Reading...
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-02714dc90b4a64995]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0becd62891f642c0e]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-061c4d44e22c8d015]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0c5fff904cea7c316]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-035be46befa29375a]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-073e5d96311e3c9d2]
+aws_lb_target_group.tg["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-0f0bf10e977c90ea6]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0efc646d137d4c65e]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-024ae3b33ce5bbba5]
+aws_lb_target_group.tg["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-043e4fe08cbdea28e]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-03e047470fe6672a2]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0b08ff8e6311dc975]
+module.alb_sg.aws_security_group.this: Refreshing state... [id=sg-0e94a6bd0d5296fcb]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0823a034b8bc61287]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0dc0a40310c98a3b0]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09f017c42eab140d7]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-099a8a616a71d63a2]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-083d566fc192e2541]
+aws_db_subnet_group.mysql: Refreshing state... [id=duoc-eval3-dev-rds-subnets]
+aws_lb.alb["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3]
+aws_lb.alb["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-088aca90ebfa2b893]
+module.estatico_sg.aws_security_group.this: Refreshing state... [id=sg-0a899d25d0e5fb629]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-00afed62ab3545b89]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-06010365796bf3683]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-0f0bf10e977c90ea61080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0fa1a139e2572b509]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fa07315bf114ffe8]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09f017c42eab140d71080289494]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-085bcbfd43a09a312]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0f858a49190922e27]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-095bfebbf88dc4612]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-09836e5928c2cb715]
+aws_db_instance.mysql: Refreshing state... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU]
+aws_lb_listener.listener_http["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a]
+aws_lb_listener.listener_http["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0]
+aws_lb_target_group_attachment.attachment_estatico: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5,i-085bcbfd43a09a312,80]
+aws_lb_target_group_attachment.attachment_backend[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-095bfebbf88dc4612,80]
+aws_lb_target_group_attachment.attachment_backend[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-0f858a49190922e27,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.alb_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-0e94a6bd0d5296fcb"
+        name                   = "duoc-eval3-dev-alb-sg"
+      ~ tags                   = {
+            "Asignatura"  = "AUY1103"
+            "Environment" = "DEV"
+          ~ "Evaluacion"  = "MANUAL-DRIFT" -> "EFT"
+            "ManagedBy"   = "Terraform"
+            "Modalidad"   = "Individual"
+            "Name"        = "duoc-eval3-dev-alb-sg"
+            "Owner"       = "Rafael Heneche"
+            "Prefijo"     = "duoc-eval3-dev"
+            "Project"     = "Eval3"
+        }
+      ~ tags_all               = {
+          ~ "Evaluacion"  = "MANUAL-DRIFT" -> "EFT"
+            # (8 unchanged elements hidden)
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+module.alb_sg.aws_security_group.this: Modifying... [id=sg-0e94a6bd0d5296fcb]
+module.alb_sg.aws_security_group.this: Modifications complete after 1s [id=sg-0e94a6bd0d5296fcb]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+alarma_rds_arn = "Alarma CloudWatch deshabilitada en dev (activa solo en prod)"
+alb_backend_dns = "duoc-eval3-dev-alb-api-908606322.us-east-1.elb.amazonaws.com"
+alb_estatico_dns = "duoc-eval3-dev-alb-web-134796218.us-east-1.elb.amazonaws.com"
+alb_nombres_configurados = {
+  "backend" = "duoc-eval3-dev-alb-api"
+  "estatico" = "duoc-eval3-dev-alb-web"
+}
+backend_instance_ids = [
+  "i-0f858a49190922e27",
+  "i-095bfebbf88dc4612",
+]
+db_password = <sensitive>
+estatico_instance_id = "i-085bcbfd43a09a312"
+nat_gateway_public_ips = tolist([
+  "NAT deshabilitado en dev",
+])
+prefijo_estandarizado = "duoc-eval3-dev"
+rds_endpoint = "duoc-eval3-dev-mysql.cwqw9stvsec3.us-east-1.rds.amazonaws.com:3306"
+rds_snapshot_final_esperado = "Snapshot final deshabilitado en dev (conservar_datos = false)"
+resumen_parametros_ambiente = "{\"ambiente\":\"DEV\",\"backends\":2,\"backup_retention_days\":1,\"instance_type\":\"t3.micro\",\"nat_gateway\":false,\"rds_deletion_protection\":false,\"rds_multi_az\":false,\"reglas_ec2_activas\":[\"http-desde-alb\",\"ssh-administracion\"],\"skip_final_snapshot\":true,\"zonas\":2}"
+security_group_ids = {
+  "alb" = "sg-0e94a6bd0d5296fcb"
+  "backend" = "sg-088aca90ebfa2b893"
+  "rds" = "sg-09836e5928c2cb715"
+  "web" = "sg-0a899d25d0e5fb629"
+}
+subredes_datos = tolist([
+  "subnet-073e5d96311e3c9d2",
+  "subnet-035be46befa29375a",
+])
+subredes_publicas_detalle = {
+  "az-1 (us-east-1a)" = {
+    "cidr_subred" = "10.10.0.0/24"
+    "gateway_ip" = "10.10.0.1"
+  }
+  "az-2 (us-east-1b)" = {
+    "cidr_subred" = "10.10.1.0/24"
+    "gateway_ip" = "10.10.1.1"
+  }
+}
+vpc_id = "vpc-02714dc90b4a64995"
+
+4. Verificacion final sin discrepancias:
+data.http.my_ip: Reading...
+random_id.snapshot_suffix: Refreshing state... [id=4K-utg]
+random_password.db_password: Refreshing state... [id=none]
+data.http.my_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-02714dc90b4a64995]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0becd62891f642c0e]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0823a034b8bc61287]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0c5fff904cea7c316]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-043e4fe08cbdea28e]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-061c4d44e22c8d015]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-024ae3b33ce5bbba5]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0efc646d137d4c65e]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-03e047470fe6672a2]
+module.alb_sg.aws_security_group.this: Refreshing state... [id=sg-0e94a6bd0d5296fcb]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0b08ff8e6311dc975]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0dc0a40310c98a3b0]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09f017c42eab140d7]
+aws_lb_target_group.tg["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5]
+aws_lb_target_group.tg["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-0f0bf10e977c90ea6]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-073e5d96311e3c9d2]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-035be46befa29375a]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-083d566fc192e2541]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-099a8a616a71d63a2]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-088aca90ebfa2b893]
+module.estatico_sg.aws_security_group.this: Refreshing state... [id=sg-0a899d25d0e5fb629]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09f017c42eab140d71080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0fa1a139e2572b509]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fa07315bf114ffe8]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-0f0bf10e977c90ea61080289494]
+aws_lb.alb["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82]
+aws_lb.alb["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-00afed62ab3545b89]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-06010365796bf3683]
+aws_db_subnet_group.mysql: Refreshing state... [id=duoc-eval3-dev-rds-subnets]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-09836e5928c2cb715]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-095bfebbf88dc4612]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0f858a49190922e27]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-085bcbfd43a09a312]
+aws_lb_listener.listener_http["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0]
+aws_lb_listener.listener_http["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a]
+aws_db_instance.mysql: Refreshing state... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU]
+aws_lb_target_group_attachment.attachment_estatico: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5,i-085bcbfd43a09a312,80]
+aws_lb_target_group_attachment.attachment_backend[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-095bfebbf88dc4612,80]
+aws_lb_target_group_attachment.attachment_backend[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-0f858a49190922e27,80]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...

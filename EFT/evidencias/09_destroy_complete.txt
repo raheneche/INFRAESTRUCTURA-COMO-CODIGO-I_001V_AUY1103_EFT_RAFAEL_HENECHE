@@ -1,0 +1,2404 @@
+﻿=== CIERRE DEL CICLO DE VIDA: TERRAFORM DESTROY (IL2.1.2) ===
+data.http.my_ip: Reading...
+random_id.snapshot_suffix: Refreshing state... [id=4K-utg]
+random_password.db_password: Refreshing state... [id=none]
+data.http.my_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-02714dc90b4a64995]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 0s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0823a034b8bc61287]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0becd62891f642c0e]
+module.alb_sg.aws_security_group.this: Refreshing state... [id=sg-0e94a6bd0d5296fcb]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0c5fff904cea7c316]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-035be46befa29375a]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-073e5d96311e3c9d2]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09f017c42eab140d7]
+aws_lb_target_group.tg["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-0f0bf10e977c90ea6]
+aws_lb_target_group.tg["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0dc0a40310c98a3b0]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0efc646d137d4c65e]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0b08ff8e6311dc975]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-043e4fe08cbdea28e]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-024ae3b33ce5bbba5]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-061c4d44e22c8d015]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-03e047470fe6672a2]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-0f0bf10e977c90ea61080289494]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09f017c42eab140d71080289494]
+module.estatico_sg.aws_security_group.this: Refreshing state... [id=sg-0a899d25d0e5fb629]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-088aca90ebfa2b893]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-00afed62ab3545b89]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-06010365796bf3683]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-083d566fc192e2541]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-099a8a616a71d63a2]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0fa1a139e2572b509]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0fa07315bf114ffe8]
+aws_db_subnet_group.mysql: Refreshing state... [id=duoc-eval3-dev-rds-subnets]
+aws_lb.alb["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82]
+aws_lb.alb["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-09836e5928c2cb715]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-095bfebbf88dc4612]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0f858a49190922e27]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-085bcbfd43a09a312]
+aws_lb_listener.listener_http["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a]
+aws_lb_listener.listener_http["estatico"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0]
+aws_db_instance.mysql: Refreshing state... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU]
+aws_lb_target_group_attachment.attachment_estatico: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5,i-085bcbfd43a09a312,80]
+aws_lb_target_group_attachment.attachment_backend[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-095bfebbf88dc4612,80]
+aws_lb_target_group_attachment.attachment_backend[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-0f858a49190922e27,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.mysql will be destroyed
+  - resource "aws_db_instance" "mysql" {
+      - address                               = "duoc-eval3-dev-mysql.cwqw9stvsec3.us-east-1.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = false -> null
+      - arn                                   = "arn:aws:rds:us-east-1:820630621060:db:duoc-eval3-dev-mysql" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "us-east-1b" -> null
+      - backup_retention_period               = 1 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "05:14-05:44" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "appdb" -> null
+      - db_subnet_group_name                  = "duoc-eval3-dev-rds-subnets" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "duoc-eval3-dev-mysql.cwqw9stvsec3.us-east-1.rds.amazonaws.com:3306" -> null
+      - engine                                = "mysql" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "8.0" -> null
+      - engine_version_actual                 = "8.0.46-rds.20260908" -> null
+      - hosted_zone_id                        = "Z2R2ITUGPM61AM" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-ELGRSZM5XR6VHWEJAW342LKVPU" -> null
+      - identifier                            = "duoc-eval3-dev-mysql" -> null
+      - instance_class                        = "db.t3.micro" -> null
+      - iops                                  = 0 -> null
+      - latest_restorable_time                = "2026-12-15T03:37:45Z" -> null
+      - license_model                         = "general-public-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "sun:04:40-sun:05:10" -> null
+      - master_user_secret                    = [] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:mysql-8-0" -> null
+      - parameter_group_name                  = "default.mysql8.0" -> null
+      - password                              = (sensitive value) -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 3306 -> null
+      - publicly_accessible                   = true -> null
+      - region                                = "us-east-1" -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-ELGRSZM5XR6VHWEJAW342LKVPU" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = false -> null
+      - storage_throughput                    = 0 -> null
+      - storage_type                          = "gp2" -> null
+      - tags                                  = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-mysql"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                              = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-mysql"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - upgrade_rollout_order                 = "second" -> null
+      - username                              = "adminuser" -> null
+      - vpc_security_group_ids                = [
+          - "sg-09836e5928c2cb715",
+        ] -> null
+        # (15 unchanged attributes hidden)
+    }
+
+  # aws_db_subnet_group.mysql will be destroyed
+  - resource "aws_db_subnet_group" "mysql" {
+      - arn                     = "arn:aws:rds:us-east-1:820630621060:subgrp:duoc-eval3-dev-rds-subnets" -> null
+      - description             = "Managed by Terraform" -> null
+      - id                      = "duoc-eval3-dev-rds-subnets" -> null
+      - name                    = "duoc-eval3-dev-rds-subnets" -> null
+      - region                  = "us-east-1" -> null
+      - subnet_ids              = [
+          - "subnet-035be46befa29375a",
+          - "subnet-073e5d96311e3c9d2",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-rds-subnets"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-rds-subnets"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                  = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_lb.alb["backend"] will be destroyed
+  - resource "aws_lb" "alb" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3" -> null
+      - arn_suffix                                                   = "app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "duoc-eval3-dev-alb-api-908606322.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_prefix_for_ipv6_source_nat                            = "off" -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "duoc-eval3-dev-alb-api" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "us-east-1" -> null
+      - security_groups                                              = [
+          - "sg-0e94a6bd0d5296fcb",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-03e047470fe6672a2",
+          - "subnet-0b08ff8e6311dc975",
+        ] -> null
+      - tags                                                         = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-alb-api"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                                     = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-alb-api"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                                       = "vpc-02714dc90b4a64995" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-03e047470fe6672a2" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0b08ff8e6311dc975" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb.alb["estatico"] will be destroyed
+  - resource "aws_lb" "alb" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82" -> null
+      - arn_suffix                                                   = "app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "duoc-eval3-dev-alb-web-134796218.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_prefix_for_ipv6_source_nat                            = "off" -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "duoc-eval3-dev-alb-web" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "us-east-1" -> null
+      - security_groups                                              = [
+          - "sg-0e94a6bd0d5296fcb",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-03e047470fe6672a2",
+          - "subnet-0b08ff8e6311dc975",
+        ] -> null
+      - tags                                                         = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-alb-web"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                                     = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-alb-web"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                                       = "vpc-02714dc90b4a64995" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-03e047470fe6672a2" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0b08ff8e6311dc975" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_listener.listener_http["backend"] will be destroyed
+  - resource "aws_lb_listener" "listener_http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - region                                                              = "us-east-1" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # aws_lb_listener.listener_http["estatico"] will be destroyed
+  - resource "aws_lb_listener" "listener_http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - region                                                              = "us-east-1" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # aws_lb_target_group.tg["backend"] will be destroyed
+  - resource "aws_lb_target_group" "tg" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322" -> null
+      - arn_suffix                         = "targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322" -> null
+      - deregistration_delay               = "300" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "duoc-eval3-dev-tg-api" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "us-east-1" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-tg-api"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-tg-api"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 30 -> null
+          - matcher             = "200" -> null
+          - path                = "/" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group.tg["estatico"] will be destroyed
+  - resource "aws_lb_target_group" "tg" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5" -> null
+      - arn_suffix                         = "targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5" -> null
+      - deregistration_delay               = "300" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "duoc-eval3-dev-tg-web" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "us-east-1" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-tg-web"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-tg-web"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 30 -> null
+          - matcher             = "200" -> null
+          - path                = "/" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group_attachment.attachment_backend[0] will be destroyed
+  - resource "aws_lb_target_group_attachment" "attachment_backend" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-0f858a49190922e27,80" -> null
+      - port             = 80 -> null
+      - region           = "us-east-1" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322" -> null
+      - target_id        = "i-0f858a49190922e27" -> null
+    }
+
+  # aws_lb_target_group_attachment.attachment_backend[1] will be destroyed
+  - resource "aws_lb_target_group_attachment" "attachment_backend" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-095bfebbf88dc4612,80" -> null
+      - port             = 80 -> null
+      - region           = "us-east-1" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322" -> null
+      - target_id        = "i-095bfebbf88dc4612" -> null
+    }
+
+  # aws_lb_target_group_attachment.attachment_estatico will be destroyed
+  - resource "aws_lb_target_group_attachment" "attachment_estatico" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5,i-085bcbfd43a09a312,80" -> null
+      - port             = 80 -> null
+      - region           = "us-east-1" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5" -> null
+      - target_id        = "i-085bcbfd43a09a312" -> null
+    }
+
+  # random_id.snapshot_suffix will be destroyed
+  - resource "random_id" "snapshot_suffix" {
+      - b64_std     = "4K+utg==" -> null
+      - b64_url     = "4K-utg" -> null
+      - byte_length = 4 -> null
+      - dec         = "3769609910" -> null
+      - hex         = "e0afaeb6" -> null
+      - id          = "4K-utg" -> null
+    }
+
+  # random_password.db_password will be destroyed
+  - resource "random_password" "db_password" {
+      - bcrypt_hash      = (sensitive value) -> null
+      - id               = "none" -> null
+      - length           = 16 -> null
+      - lower            = true -> null
+      - min_lower        = 0 -> null
+      - min_numeric      = 0 -> null
+      - min_special      = 0 -> null
+      - min_upper        = 0 -> null
+      - number           = true -> null
+      - numeric          = true -> null
+      - override_special = "!#$%&*()-_=+[]{}<>:?" -> null
+      - result           = (sensitive value) -> null
+      - special          = true -> null
+      - upper            = true -> null
+    }
+
+  # module.alb_sg.aws_security_group.this will be destroyed
+  - resource "aws_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:820630621060:security-group/sg-0e94a6bd0d5296fcb" -> null
+      - description            = "Reglas HTTP de entrada y salida para los Application Load Balancers" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Salida permitida hacia los Target Groups en la VPC"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0e94a6bd0d5296fcb" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Trafico HTTP publico hacia el ALB"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "duoc-eval3-dev-alb-sg" -> null
+      - owner_id               = "820630621060" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-alb-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-alb-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                 = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.backend_sg.aws_security_group.this will be destroyed
+  - resource "aws_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:820630621060:security-group/sg-088aca90ebfa2b893" -> null
+      - description            = "Reglas dinamicas para backends Docker (HTTP desde ALB y SSH condicional en dev)" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Salida permitida para descargar dependencias y contenedores Docker"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-088aca90ebfa2b893" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "179.49.210.106/32",
+                ]
+              - description      = "Regla de administracion SSH:22 desde la IP del estudiante (solo dev)"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Trafico HTTP:80 exclusivamente desde el Security Group del ALB"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0e94a6bd0d5296fcb",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "duoc-eval3-dev-backend-sg" -> null
+      - owner_id               = "820630621060" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-backend-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-backend-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                 = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.estatico_sg.aws_security_group.this will be destroyed
+  - resource "aws_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:820630621060:security-group/sg-0a899d25d0e5fb629" -> null
+      - description            = "Reglas dinamicas para servidor web estatico (HTTP desde ALB y SSH condicional en dev)" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Salida a Internet para instalacion de paquetes"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0a899d25d0e5fb629" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "179.49.210.106/32",
+                ]
+              - description      = "Regla de administracion SSH:22 desde la IP del estudiante (solo dev)"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Trafico HTTP:80 exclusivamente desde el Security Group del ALB"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0e94a6bd0d5296fcb",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "duoc-eval3-dev-web-sg" -> null
+      - owner_id               = "820630621060" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-web-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-web-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                 = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.rds_sg.aws_security_group.this will be destroyed
+  - resource "aws_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:820630621060:security-group/sg-09836e5928c2cb715" -> null
+      - description            = "Acceso MySQL:3306 desde backends y condicionalmente desde la IP del estudiante fuera de prod" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Salida permitida desde RDS"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-09836e5928c2cb715" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "179.49.210.106/32",
+                ]
+              - description      = "Acceso MySQL:3306 desde la IP publica del estudiante (deshabilitado en prod)"
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 3306
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Trafico MySQL:3306 desde las instancias backend Docker"
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-088aca90ebfa2b893",
+                ]
+              - self             = false
+              - to_port          = 3306
+            },
+        ] -> null
+      - name                   = "duoc-eval3-dev-rds-sg" -> null
+      - owner_id               = "820630621060" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-rds-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-rds-sg"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                 = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.servidor_backend[0].aws_instance.this will be destroyed
+  - resource "aws_instance" "this" {
+      - ami                                  = "ami-0a084a1652a5603a3" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:820630621060:instance/i-0f858a49190922e27" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0f858a49190922e27" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0be1c0806c608cf23" -> null
+      - private_dns                          = "ip-10-10-0-224.ec2.internal" -> null
+      - private_ip                           = "10.10.0.224" -> null
+      - public_dns                           = "ec2-3-91-73-202.compute-1.amazonaws.com" -> null
+      - public_ip                            = "3.91.73.202" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-03e047470fe6672a2" -> null
+      - tags                                 = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-backend-1"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-backend-1"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            systemctl enable --now docker
+            
+            mkdir -p /app
+            
+            cat << 'DOCKERFILE' > /app/Dockerfile
+            FROM ubuntu:24.04
+            RUN apt-get update && apt-get install -y python3
+            WORKDIR /app
+            COPY app.py /app/app.py
+            EXPOSE 80
+            CMD ["python3", "/app/app.py"]
+            DOCKERFILE
+            
+            cat << 'PYAPP' > /app/app.py
+            import http.server
+            import socket
+            
+            class AppHandler(http.server.SimpleHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200)
+                    self.send_header("Content-type", "text/html; charset=utf-8")
+                    self.end_headers()
+                    node_name = socket.gethostname()
+                    html = f"""<!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #1 - DEV</title>
+              <style>
+                body {{ font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding: 40px; display: flex; justify-content: center; }}
+                .card {{ background: #1e293b; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); padding: 32px; max-width: 650px; width: 100%; text-align: center; border-top: 6px solid #38bdf8; }}
+                h1 {{ color: #38bdf8; margin-bottom: 6px; }}
+                .env-tag {{ display: inline-block; background: #059669; color: white; padding: 6px 14px; border-radius: 6px; font-weight: bold; margin-bottom: 14px; }}
+                .hostname-box {{ background: #0284c7; color: white; padding: 12px; border-radius: 8px; font-size: 1.15rem; font-weight: bold; margin: 16px 0; letter-spacing: 1px; }}
+                .info {{ text-align: left; background: #334155; padding: 16px; border-radius: 8px; font-size: 0.95rem; line-height: 1.6; }}
+              </style>
+            </head>
+            <body>
+              <div class="card">
+                <h1>WebServer BackEnd Docker #1</h1>
+                <div class="env-tag">AMBIENTE: DEV</div>
+                <p>Respuesta procesada desde contenedor Docker en tiempo real:</p>
+                <div class="hostname-box">Contenedor / Hostname: {node_name}</div>
+                <div class="info">
+                  <p><strong>Integrantes:</strong> Rafael Heneche</p>
+                  <p><strong>Prefijo de Recurso:</strong> <code>duoc-eval3-dev-backend-1</code></p>
+                  <p><strong>Asignatura:</strong> AUY1103 - Infraestructura como Código I</p>
+                  <p><strong>Estado:</strong> Healthy &amp; Balanceado en Target Group</p>
+                </div>
+              </div>
+            </body>
+            </html>"""
+                    self.wfile.write(html.encode("utf-8"))
+            
+            http.server.HTTPServer(("", 80), AppHandler).serve_forever()
+            PYAPP
+            
+            docker build -t app-backend:latest /app
+            docker run -d --name container-web --restart=always -p 80:80 app-backend:latest
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-088aca90ebfa2b893",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0be1c0806c608cf23" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "Rafael Heneche"
+              - "Prefijo"     = "duoc-eval3-dev"
+              - "Project"     = "Eval3"
+            } -> null
+          - tags_all              = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "Rafael Heneche"
+              - "Prefijo"     = "duoc-eval3-dev"
+              - "Project"     = "Eval3"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0793ddaecf879bb7f" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.servidor_backend[1].aws_instance.this will be destroyed
+  - resource "aws_instance" "this" {
+      - ami                                  = "ami-0a084a1652a5603a3" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:820630621060:instance/i-095bfebbf88dc4612" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1b" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-095bfebbf88dc4612" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0a7fcae5d88a87f16" -> null
+      - private_dns                          = "ip-10-10-1-79.ec2.internal" -> null
+      - private_ip                           = "10.10.1.79" -> null
+      - public_dns                           = "ec2-44-204-206-10.compute-1.amazonaws.com" -> null
+      - public_ip                            = "44.204.206.10" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0b08ff8e6311dc975" -> null
+      - tags                                 = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-backend-2"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-backend-2"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            systemctl enable --now docker
+            
+            mkdir -p /app
+            
+            cat << 'DOCKERFILE' > /app/Dockerfile
+            FROM ubuntu:24.04
+            RUN apt-get update && apt-get install -y python3
+            WORKDIR /app
+            COPY app.py /app/app.py
+            EXPOSE 80
+            CMD ["python3", "/app/app.py"]
+            DOCKERFILE
+            
+            cat << 'PYAPP' > /app/app.py
+            import http.server
+            import socket
+            
+            class AppHandler(http.server.SimpleHTTPRequestHandler):
+                def do_GET(self):
+                    self.send_response(200)
+                    self.send_header("Content-type", "text/html; charset=utf-8")
+                    self.end_headers()
+                    node_name = socket.gethostname()
+                    html = f"""<!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #2 - DEV</title>
+              <style>
+                body {{ font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding: 40px; display: flex; justify-content: center; }}
+                .card {{ background: #1e293b; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); padding: 32px; max-width: 650px; width: 100%; text-align: center; border-top: 6px solid #38bdf8; }}
+                h1 {{ color: #38bdf8; margin-bottom: 6px; }}
+                .env-tag {{ display: inline-block; background: #059669; color: white; padding: 6px 14px; border-radius: 6px; font-weight: bold; margin-bottom: 14px; }}
+                .hostname-box {{ background: #0284c7; color: white; padding: 12px; border-radius: 8px; font-size: 1.15rem; font-weight: bold; margin: 16px 0; letter-spacing: 1px; }}
+                .info {{ text-align: left; background: #334155; padding: 16px; border-radius: 8px; font-size: 0.95rem; line-height: 1.6; }}
+              </style>
+            </head>
+            <body>
+              <div class="card">
+                <h1>WebServer BackEnd Docker #2</h1>
+                <div class="env-tag">AMBIENTE: DEV</div>
+                <p>Respuesta procesada desde contenedor Docker en tiempo real:</p>
+                <div class="hostname-box">Contenedor / Hostname: {node_name}</div>
+                <div class="info">
+                  <p><strong>Integrantes:</strong> Rafael Heneche</p>
+                  <p><strong>Prefijo de Recurso:</strong> <code>duoc-eval3-dev-backend-2</code></p>
+                  <p><strong>Asignatura:</strong> AUY1103 - Infraestructura como Código I</p>
+                  <p><strong>Estado:</strong> Healthy &amp; Balanceado en Target Group</p>
+                </div>
+              </div>
+            </body>
+            </html>"""
+                    self.wfile.write(html.encode("utf-8"))
+            
+            http.server.HTTPServer(("", 80), AppHandler).serve_forever()
+            PYAPP
+            
+            docker build -t app-backend:latest /app
+            docker run -d --name container-web --restart=always -p 80:80 app-backend:latest
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-088aca90ebfa2b893",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0a7fcae5d88a87f16" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "Rafael Heneche"
+              - "Prefijo"     = "duoc-eval3-dev"
+              - "Project"     = "Eval3"
+            } -> null
+          - tags_all              = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "Rafael Heneche"
+              - "Prefijo"     = "duoc-eval3-dev"
+              - "Project"     = "Eval3"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-066722e0cf6feb34b" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.servidor_estatico.aws_instance.this will be destroyed
+  - resource "aws_instance" "this" {
+      - ami                                  = "ami-0a084a1652a5603a3" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:820630621060:instance/i-085bcbfd43a09a312" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-085bcbfd43a09a312" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0253556ddb7dd8b24" -> null
+      - private_dns                          = "ip-10-10-0-153.ec2.internal" -> null
+      - private_ip                           = "10.10.0.153" -> null
+      - public_dns                           = "ec2-3-81-157-233.compute-1.amazonaws.com" -> null
+      - public_ip                            = "3.81.157.233" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-03e047470fe6672a2" -> null
+      - tags                                 = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-estatico"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-estatico"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y nginx
+            systemctl enable --now nginx
+            
+            cat << 'HTML' > /var/www/html/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Sitio Web Estático - DEV</title>
+              <style>
+                body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f4f8; margin: 0; padding: 40px; display: flex; justify-content: center; }
+                .card { background: white; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); padding: 32px; max-width: 650px; width: 100%; text-align: center; border-top: 6px solid #003366; }
+                h1 { color: #003366; margin-bottom: 8px; }
+                h2 { color: #d97706; margin-top: 0; font-size: 1.15rem; }
+                .env-banner { display: inline-block; background: #0f766e; color: #ffffff; font-weight: 800; font-size: 1.1rem; padding: 8px 18px; border-radius: 8px; margin: 12px 0; letter-spacing: 1px; }
+                .info { text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; padding: 18px; border-radius: 8px; margin-top: 16px; line-height: 1.6; }
+                .badge { display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 0.85rem; font-weight: bold; background: #e0f2fe; color: #0369a1; }
+              </style>
+            </head>
+            <body>
+              <div class="card">
+                <span class="badge">AUY1103 - Infraestructura como Código I</span>
+                <h1>Evaluación Parcial N° 3</h1>
+                <h2>Servidor Web Estático (Nginx)</h2>
+                <div class="env-banner">AMBIENTE: DEV</div>
+                <div class="info">
+                  <p><strong>Integrantes:</strong> Rafael Heneche</p>
+                  <p><strong>Empresa / Proyecto:</strong> Duoc / Eval3</p>
+                  <p><strong>Prefijo Estandarizado:</strong> <code>duoc-eval3-dev</code></p>
+                  <p><strong>Red VPC CIDR:</strong> <code>10.10.0.0/16</code></p>
+                  <p><strong>Arquitectura:</strong> ALB (duoc-eval3-dev-alb-web) &rarr; Target Group &rarr; EC2 Nginx</p>
+                  <p><strong>Institución:</strong> Duoc UC</p>
+                </div>
+              </div>
+            </body>
+            </html>
+            HTML
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-0a899d25d0e5fb629",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0253556ddb7dd8b24" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "Rafael Heneche"
+              - "Prefijo"     = "duoc-eval3-dev"
+              - "Project"     = "Eval3"
+            } -> null
+          - tags_all              = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "Rafael Heneche"
+              - "Prefijo"     = "duoc-eval3-dev"
+              - "Project"     = "Eval3"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-04049d27719909dec" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_network_acl.this[0] will be destroyed
+  - resource "aws_default_network_acl" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:820630621060:network-acl/acl-0c5fff904cea7c316" -> null
+      - default_network_acl_id = "acl-0c5fff904cea7c316" -> null
+      - id                     = "acl-0c5fff904cea7c316" -> null
+      - owner_id               = "820630621060" -> null
+      - region                 = "us-east-1" -> null
+      - subnet_ids             = [
+          - "subnet-035be46befa29375a",
+          - "subnet-03e047470fe6672a2",
+          - "subnet-043e4fe08cbdea28e",
+          - "subnet-073e5d96311e3c9d2",
+          - "subnet-0b08ff8e6311dc975",
+          - "subnet-0efc646d137d4c65e",
+        ] -> null
+      - tags                   = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-default"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-default"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                 = "vpc-02714dc90b4a64995" -> null
+
+      - egress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - egress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - ingress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - ingress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] will be destroyed
+  - resource "aws_default_route_table" "default" {
+      - arn                    = "arn:aws:ec2:us-east-1:820630621060:route-table/rtb-0823a034b8bc61287" -> null
+      - default_route_table_id = "rtb-0823a034b8bc61287" -> null
+      - id                     = "rtb-0823a034b8bc61287" -> null
+      - owner_id               = "820630621060" -> null
+      - propagating_vgws       = [] -> null
+      - region                 = "us-east-1" -> null
+      - route                  = [] -> null
+      - tags                   = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-default"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-default"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                 = "vpc-02714dc90b4a64995" -> null
+
+      - timeouts {
+          - create = "5m" -> null
+          - update = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_default_security_group.this[0] will be destroyed
+  - resource "aws_default_security_group" "this" {
+      - arn                    = "arn:aws:ec2:us-east-1:820630621060:security-group/sg-0becd62891f642c0e" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0becd62891f642c0e" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "820630621060" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-default"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all               = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-default"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                 = "vpc-02714dc90b4a64995" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:820630621060:internet-gateway/igw-0dc0a40310c98a3b0" -> null
+      - id       = "igw-0dc0a40310c98a3b0" -> null
+      - owner_id = "820630621060" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id   = "vpc-02714dc90b4a64995" -> null
+    }
+
+  # module.vpc.aws_route.database_internet_gateway[0] will be destroyed
+  - resource "aws_route" "database_internet_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0dc0a40310c98a3b0" -> null
+      - id                          = "r-rtb-0f0bf10e977c90ea61080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-0f0bf10e977c90ea6" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be destroyed
+  - resource "aws_route" "public_internet_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0dc0a40310c98a3b0" -> null
+      - id                          = "r-rtb-09f017c42eab140d71080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-09f017c42eab140d7" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route_table.database[0] will be destroyed
+  - resource "aws_route_table" "database" {
+      - arn              = "arn:aws:ec2:us-east-1:820630621060:route-table/rtb-0f0bf10e977c90ea6" -> null
+      - id               = "rtb-0f0bf10e977c90ea6" -> null
+      - owner_id         = "820630621060" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0dc0a40310c98a3b0"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-db"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all         = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-db"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id           = "vpc-02714dc90b4a64995" -> null
+    }
+
+  # module.vpc.aws_route_table.private[0] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:820630621060:route-table/rtb-061c4d44e22c8d015" -> null
+      - id               = "rtb-061c4d44e22c8d015" -> null
+      - owner_id         = "820630621060" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all         = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id           = "vpc-02714dc90b4a64995" -> null
+    }
+
+  # module.vpc.aws_route_table.private[1] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:820630621060:route-table/rtb-024ae3b33ce5bbba5" -> null
+      - id               = "rtb-024ae3b33ce5bbba5" -> null
+      - owner_id         = "820630621060" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all         = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id           = "vpc-02714dc90b4a64995" -> null
+    }
+
+  # module.vpc.aws_route_table.public[0] will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:820630621060:route-table/rtb-09f017c42eab140d7" -> null
+      - id               = "rtb-09f017c42eab140d7" -> null
+      - owner_id         = "820630621060" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0dc0a40310c98a3b0"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-public"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all         = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-public"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id           = "vpc-02714dc90b4a64995" -> null
+    }
+
+  # module.vpc.aws_route_table_association.database[0] will be destroyed
+  - resource "aws_route_table_association" "database" {
+      - id             = "rtbassoc-00afed62ab3545b89" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0f0bf10e977c90ea6" -> null
+      - subnet_id      = "subnet-073e5d96311e3c9d2" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.database[1] will be destroyed
+  - resource "aws_route_table_association" "database" {
+      - id             = "rtbassoc-06010365796bf3683" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0f0bf10e977c90ea6" -> null
+      - subnet_id      = "subnet-035be46befa29375a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-083d566fc192e2541" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-061c4d44e22c8d015" -> null
+      - subnet_id      = "subnet-0efc646d137d4c65e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-099a8a616a71d63a2" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-024ae3b33ce5bbba5" -> null
+      - subnet_id      = "subnet-043e4fe08cbdea28e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0fa07315bf114ffe8" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-09f017c42eab140d7" -> null
+      - subnet_id      = "subnet-03e047470fe6672a2" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0fa1a139e2572b509" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-09f017c42eab140d7" -> null
+      - subnet_id      = "subnet-0b08ff8e6311dc975" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.database[0] will be destroyed
+  - resource "aws_subnet" "database" {
+      - arn                                            = "arn:aws:ec2:us-east-1:820630621060:subnet/subnet-073e5d96311e3c9d2" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.10.20.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-073e5d96311e3c9d2" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "820630621060" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-db-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                       = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-db-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                         = "vpc-02714dc90b4a64995" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.database[1] will be destroyed
+  - resource "aws_subnet" "database" {
+      - arn                                            = "arn:aws:ec2:us-east-1:820630621060:subnet/subnet-035be46befa29375a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.10.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-035be46befa29375a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "820630621060" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-db-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                       = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-db-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                         = "vpc-02714dc90b4a64995" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:us-east-1:820630621060:subnet/subnet-0efc646d137d4c65e" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.10.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0efc646d137d4c65e" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "820630621060" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                       = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                         = "vpc-02714dc90b4a64995" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:us-east-1:820630621060:subnet/subnet-043e4fe08cbdea28e" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.10.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-043e4fe08cbdea28e" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "820630621060" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                       = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-private-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                         = "vpc-02714dc90b4a64995" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:820630621060:subnet/subnet-03e047470fe6672a2" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.10.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-03e047470fe6672a2" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "820630621060" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-public-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                       = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-public-us-east-1a"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                         = "vpc-02714dc90b4a64995" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:820630621060:subnet/subnet-0b08ff8e6311dc975" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.10.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0b08ff8e6311dc975" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "820630621060" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-public-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                                       = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc-public-us-east-1b"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - vpc_id                                         = "vpc-02714dc90b4a64995" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this[0] will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:820630621060:vpc/vpc-02714dc90b4a64995" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.10.0.0/16" -> null
+      - default_network_acl_id               = "acl-0c5fff904cea7c316" -> null
+      - default_route_table_id               = "rtb-0823a034b8bc61287" -> null
+      - default_security_group_id            = "sg-0becd62891f642c0e" -> null
+      - dhcp_options_id                      = "dopt-02491522e5bd1761e" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-02714dc90b4a64995" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0823a034b8bc61287" -> null
+      - owner_id                             = "820630621060" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+      - tags_all                             = {
+          - "Asignatura"  = "AUY1103"
+          - "Environment" = "DEV"
+          - "Evaluacion"  = "EFT"
+          - "ManagedBy"   = "Terraform"
+          - "Modalidad"   = "Individual"
+          - "Name"        = "duoc-eval3-dev-vpc"
+          - "Owner"       = "Rafael Heneche"
+          - "Prefijo"     = "duoc-eval3-dev"
+          - "Project"     = "Eval3"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 43 to destroy.
+
+Changes to Outputs:
+  - alarma_rds_arn              = "Alarma CloudWatch deshabilitada en dev (activa solo en prod)" -> null
+  - alb_backend_dns             = "duoc-eval3-dev-alb-api-908606322.us-east-1.elb.amazonaws.com" -> null
+  - alb_estatico_dns            = "duoc-eval3-dev-alb-web-134796218.us-east-1.elb.amazonaws.com" -> null
+  - alb_nombres_configurados    = {
+      - backend  = "duoc-eval3-dev-alb-api"
+      - estatico = "duoc-eval3-dev-alb-web"
+    } -> null
+  - backend_instance_ids        = [
+      - "i-0f858a49190922e27",
+      - "i-095bfebbf88dc4612",
+    ] -> null
+  - db_password                 = (sensitive value) -> null
+  - estatico_instance_id        = "i-085bcbfd43a09a312" -> null
+  - nat_gateway_public_ips      = [
+      - "NAT deshabilitado en dev",
+    ] -> null
+  - prefijo_estandarizado       = "duoc-eval3-dev" -> null
+  - rds_endpoint                = "duoc-eval3-dev-mysql.cwqw9stvsec3.us-east-1.rds.amazonaws.com:3306" -> null
+  - rds_snapshot_final_esperado = "Snapshot final deshabilitado en dev (conservar_datos = false)" -> null
+  - resumen_parametros_ambiente = jsonencode(
+        {
+          - ambiente                = "DEV"
+          - backends                = 2
+          - backup_retention_days   = 1
+          - instance_type           = "t3.micro"
+          - nat_gateway             = false
+          - rds_deletion_protection = false
+          - rds_multi_az            = false
+          - reglas_ec2_activas      = [
+              - "http-desde-alb",
+              - "ssh-administracion",
+            ]
+          - skip_final_snapshot     = true
+          - zonas                   = 2
+        }
+    ) -> null
+  - security_group_ids          = {
+      - alb     = "sg-0e94a6bd0d5296fcb"
+      - backend = "sg-088aca90ebfa2b893"
+      - rds     = "sg-09836e5928c2cb715"
+      - web     = "sg-0a899d25d0e5fb629"
+    } -> null
+  - subredes_datos              = [
+      - "subnet-073e5d96311e3c9d2",
+      - "subnet-035be46befa29375a",
+    ] -> null
+  - subredes_publicas_detalle   = {
+      - "az-1 (us-east-1a)" = {
+          - cidr_subred = "10.10.0.0/24"
+          - gateway_ip  = "10.10.0.1"
+        }
+      - "az-2 (us-east-1b)" = {
+          - cidr_subred = "10.10.1.0/24"
+          - gateway_ip  = "10.10.1.1"
+        }
+    } -> null
+  - vpc_id                      = "vpc-02714dc90b4a64995" -> null
+module.vpc.aws_route_table_association.database[1]: Destroying... [id=rtbassoc-06010365796bf3683]
+module.vpc.aws_route_table_association.private[1]: Destroying... [id=rtbassoc-099a8a616a71d63a2]
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-0fa07315bf114ffe8]
+aws_lb_listener.listener_http["estatico"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82/6f2edad4937b99d0]
+aws_db_instance.mysql: Destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU]
+aws_lb_target_group_attachment.attachment_estatico: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5,i-085bcbfd43a09a312,80]
+aws_lb_target_group_attachment.attachment_backend[0]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-0f858a49190922e27,80]
+module.vpc.aws_route.public_internet_gateway[0]: Destroying... [id=r-rtb-09f017c42eab140d71080289494]
+module.vpc.aws_route_table_association.database[0]: Destroying... [id=rtbassoc-00afed62ab3545b89]
+module.vpc.aws_default_route_table.default[0]: Destroying... [id=rtb-0823a034b8bc61287]
+module.vpc.aws_default_route_table.default[0]: Destruction complete after 0s
+module.vpc.aws_default_security_group.this[0]: Destroying... [id=sg-0becd62891f642c0e]
+module.vpc.aws_default_security_group.this[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0fa1a139e2572b509]
+aws_lb_target_group_attachment.attachment_backend[0]: Destruction complete after 1s
+aws_lb_target_group_attachment.attachment_backend[1]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322,i-095bfebbf88dc4612,80]
+aws_lb_listener.listener_http["estatico"]: Destruction complete after 1s
+module.vpc.aws_default_network_acl.this[0]: Destroying... [id=acl-0c5fff904cea7c316]
+module.vpc.aws_default_network_acl.this[0]: Destruction complete after 0s
+module.vpc.aws_route.database_internet_gateway[0]: Destroying... [id=r-rtb-0f0bf10e977c90ea61080289494]
+aws_lb_target_group_attachment.attachment_backend[1]: Destruction complete after 0s
+aws_lb_target_group_attachment.attachment_estatico: Destruction complete after 1s
+aws_lb_listener.listener_http["backend"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:listener/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3/d502c8a221f8168a]
+module.vpc.aws_route_table_association.private[0]: Destroying... [id=rtbassoc-083d566fc192e2541]
+module.vpc.aws_route_table_association.database[1]: Destruction complete after 1s
+module.vpc.aws_route_table_association.database[0]: Destruction complete after 1s
+module.servidor_backend[0].aws_instance.this: Destroying... [id=i-0f858a49190922e27]
+module.servidor_backend[1].aws_instance.this: Destroying... [id=i-095bfebbf88dc4612]
+aws_lb_listener.listener_http["backend"]: Destruction complete after 0s
+module.servidor_estatico.aws_instance.this: Destroying... [id=i-085bcbfd43a09a312]
+module.vpc.aws_route_table_association.private[1]: Destruction complete after 1s
+aws_lb.alb["estatico"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-web/131d4b5d06dc7d82]
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 1s
+aws_lb_target_group.tg["estatico"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-web/e3c28bae185e6ff5]
+module.vpc.aws_route_table_association.public[1]: Destruction complete after 1s
+aws_lb_target_group.tg["backend"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:targetgroup/duoc-eval3-dev-tg-api/2e672cee98a67322]
+aws_lb_target_group.tg["estatico"]: Destruction complete after 0s
+module.vpc.aws_route.public_internet_gateway[0]: Destruction complete after 1s
+aws_lb.alb["backend"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:820630621060:loadbalancer/app/duoc-eval3-dev-alb-api/d3d94f0366a2e5e3]
+module.vpc.aws_route_table.public[0]: Destroying... [id=rtb-09f017c42eab140d7]
+aws_lb_target_group.tg["backend"]: Destruction complete after 0s
+module.vpc.aws_route_table_association.private[0]: Destruction complete after 0s
+module.vpc.aws_route_table.private[1]: Destroying... [id=rtb-024ae3b33ce5bbba5]
+module.vpc.aws_route_table.private[0]: Destroying... [id=rtb-061c4d44e22c8d015]
+module.vpc.aws_route.database_internet_gateway[0]: Destruction complete after 1s
+module.vpc.aws_route_table.database[0]: Destroying... [id=rtb-0f0bf10e977c90ea6]
+module.vpc.aws_route_table.public[0]: Destruction complete after 1s
+module.vpc.aws_internet_gateway.this[0]: Destroying... [id=igw-0dc0a40310c98a3b0]
+module.vpc.aws_route_table.private[1]: Destruction complete after 1s
+module.vpc.aws_route_table.database[0]: Destruction complete after 1s
+module.vpc.aws_route_table.private[0]: Destruction complete after 2s
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 00m10s elapsed]
+aws_lb.alb["estatico"]: Destruction complete after 10s
+module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-0f858a49190922e27, 00m10s elapsed]
+module.servidor_backend[1].aws_instance.this: Still destroying... [id=i-095bfebbf88dc4612, 00m10s elapsed]
+module.servidor_estatico.aws_instance.this: Still destroying... [id=i-085bcbfd43a09a312, 00m10s elapsed]
+aws_lb.alb["backend"]: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...uoc-eval3-dev-alb-api/d3d94f0366a2e5e3, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 00m10s elapsed]
+aws_lb.alb["backend"]: Destruction complete after 18s
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 00m20s elapsed]
+module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-0f858a49190922e27, 00m20s elapsed]
+module.servidor_backend[1].aws_instance.this: Still destroying... [id=i-095bfebbf88dc4612, 00m20s elapsed]
+module.servidor_estatico.aws_instance.this: Still destroying... [id=i-085bcbfd43a09a312, 00m20s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 00m20s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 00m30s elapsed]
+module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-0f858a49190922e27, 00m30s elapsed]
+module.servidor_backend[1].aws_instance.this: Still destroying... [id=i-095bfebbf88dc4612, 00m30s elapsed]
+module.servidor_estatico.aws_instance.this: Still destroying... [id=i-085bcbfd43a09a312, 00m30s elapsed]
+module.servidor_backend[0].aws_instance.this: Destruction complete after 30s
+module.servidor_backend[1].aws_instance.this: Destruction complete after 31s
+module.vpc.aws_subnet.private[0]: Destroying... [id=subnet-0efc646d137d4c65e]
+module.vpc.aws_subnet.private[1]: Destroying... [id=subnet-043e4fe08cbdea28e]
+module.servidor_estatico.aws_instance.this: Destruction complete after 31s
+module.estatico_sg.aws_security_group.this: Destroying... [id=sg-0a899d25d0e5fb629]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 00m30s elapsed]
+module.vpc.aws_subnet.private[1]: Destruction complete after 0s
+module.vpc.aws_subnet.private[0]: Destruction complete after 1s
+module.estatico_sg.aws_security_group.this: Destruction complete after 1s
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 00m40s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 00m40s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 00m50s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 00m50s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 01m00s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 01m00s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 01m10s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 01m10s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 01m20s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 01m20s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 01m30s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0dc0a40310c98a3b0, 01m30s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Destruction complete after 1m31s
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 01m40s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-ELGRSZM5XR6VHWEJAW342LKVPU, 01m50s elapsed]
+aws_db_instance.mysql: Destruction complete after 1m53s
+aws_db_subnet_group.mysql: Destroying... [id=duoc-eval3-dev-rds-subnets]
+random_id.snapshot_suffix: Destroying... [id=4K-utg]
+random_password.db_password: Destroying... [id=none]
+module.rds_sg.aws_security_group.this: Destroying... [id=sg-09836e5928c2cb715]
+random_id.snapshot_suffix: Destruction complete after 0s
+random_password.db_password: Destruction complete after 0s
+aws_db_subnet_group.mysql: Destruction complete after 0s
+module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-0b08ff8e6311dc975]
+module.vpc.aws_subnet.database[0]: Destroying... [id=subnet-073e5d96311e3c9d2]
+module.vpc.aws_subnet.database[1]: Destroying... [id=subnet-035be46befa29375a]
+module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-03e047470fe6672a2]
+module.rds_sg.aws_security_group.this: Destruction complete after 1s
+module.backend_sg.aws_security_group.this: Destroying... [id=sg-088aca90ebfa2b893]
+module.vpc.aws_subnet.database[1]: Destruction complete after 1s
+module.vpc.aws_subnet.database[0]: Destruction complete after 2s
+module.vpc.aws_subnet.public[0]: Destruction complete after 2s
+module.vpc.aws_subnet.public[1]: Destruction complete after 2s
+module.backend_sg.aws_security_group.this: Destruction complete after 1s
+module.alb_sg.aws_security_group.this: Destroying... [id=sg-0e94a6bd0d5296fcb]
+module.alb_sg.aws_security_group.this: Destruction complete after 1s
+module.vpc.aws_vpc.this[0]: Destroying... [id=vpc-02714dc90b4a64995]
+module.vpc.aws_vpc.this[0]: Destruction complete after 1s
+
+Destroy complete! Resources: 43 destroyed.
+
+--- Verificacion terraform state list post-destroy ---
+Total recursos en estado: 0
+
+--- Verificacion objeto terraform.tfstate en S3 post-destroy ---
+2026-12-15 00:41:56       2274 terraform.tfstate
